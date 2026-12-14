@@ -1,0 +1,11 @@
+# --- JAVA & MAVEN (cartelle compilate) ---
+target/
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+replay_pid*
+
+# Eccezione: mantieni il Maven Wrapper se presente nei moduli
+!.mvn/wrapper/maven-wrapper.jar
