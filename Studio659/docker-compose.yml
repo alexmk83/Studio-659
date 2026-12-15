@@ -1,0 +1,15 @@
+services:
+  postgres-db:
+    image: postgres:16.16-trixie
+    container_name: postgres-progetto
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: dbStudio659
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

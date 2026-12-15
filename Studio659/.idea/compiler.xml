@@ -12,6 +12,9 @@
         <module name="MsPrenotazione" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="Postgresql" target="17" />
+    </bytecodeTargetLevel>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
@@ -19,6 +22,7 @@
       <module name="MsMagazzino" options="-parameters" />
       <module name="MsPrenotazione" options="-parameters" />
       <module name="MsSala" options="-parameters" />
+      <module name="Postgresql" options="-parameters" />
     </option>
   </component>
 </project>
