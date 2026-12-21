@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="MsMagazzino" />
         <module name="MsSala" />
+        <module name="MsTrasporto" />
         <module name="MsLogin" />
         <module name="MsPrenotazione" />
       </profile>
@@ -22,6 +23,7 @@
       <module name="MsMagazzino" options="-parameters" />
       <module name="MsPrenotazione" options="-parameters" />
       <module name="MsSala" options="-parameters" />
+      <module name="MsTrasporto" options="-parameters" />
       <module name="Postgresql" options="-parameters" />
     </option>
   </component>
