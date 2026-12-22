@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.magazzino";
+option java_outer_classname = "MagazzinoProto";
+
+service MagazzinoGrpcService {
+  rpc RiservaStrumenti (RiservaStrumentiRequest) returns (RiservaStrumentiResponse);
+}
+
+//ha creato messaggi di default, poi li modifichiamo in base a come ci serve
+message RiservaStrumentiRequest {
+  int64 prenotazione_id = 1;
+  repeated int64 strumenti_ids = 2;
+  string data_ora_inizio = 3;
+  string data_ora_fine = 4;
+}
+
+message RiservaStrumentiResponse {
+  bool tutti_disponibili = 1;
+  repeated int64 strumenti_non_disponibili = 2;
+  double prezzo_totale_strumenti = 3;
+  string messaggio = 4;
+}
