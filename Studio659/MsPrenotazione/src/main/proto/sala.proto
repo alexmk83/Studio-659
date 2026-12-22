@@ -10,9 +10,13 @@ service SalaGrpcService {
 
 message VerificaSalaRequest {
   int64 sala_id = 1;
+  string data_ora_inizio = 2;
+  string data_ora_fine = 3;
 }
 
 message VerificaSalaResponse {
   bool disponibile = 1;
   string nome_sala = 2;
+  double prezzo_orario = 3;
+  string messaggio = 4;
 }

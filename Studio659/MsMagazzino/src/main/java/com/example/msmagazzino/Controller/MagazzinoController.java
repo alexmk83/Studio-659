@@ -43,8 +43,6 @@ public class MagazzinoController {
         return magazzinoRepository.findByCategoria(categoria);
     }
 
-    @GetMapping
-
 
     @PostMapping
     public ResponseEntity<Strumento> creaStrumento(@RequestBody Strumento nuovoStrumento) {
