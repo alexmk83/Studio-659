@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.sala";
+option java_outer_classname = "SalaProto";
+
+service SalaGrpcService {
+  rpc VerificaDisponibilitaSala (VerificaSalaRequest) returns (VerificaSalaResponse);
+}
+
+message VerificaSalaRequest {
+  int64 sala_id = 1;
+}
+
+message VerificaSalaResponse {
+  bool disponibile = 1;
+  string nome_sala = 2;
+}
