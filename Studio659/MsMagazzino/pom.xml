@@ -76,12 +76,18 @@
             <artifactId>lombok</artifactId>
             <scope>annotationProcessor</scope>
         </dependency>
+        <!-- Libreria per collegarsi a RabbitMQ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>unito.taass.studio659</groupId>
+            <artifactId>s659-infrastructure</artifactId>
+            <version>1.0.0</version>
+        </dependency>   
     </dependencies>
-    <!-- Libreria per collegarsi a RabbitMQ -->
-    <dependency>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-amqp</artifactId>
-    </dependency>
+
 
     <build>
         <extensions>
