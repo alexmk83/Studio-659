@@ -66,7 +66,6 @@ public class Prenotazione {
         this.strumentiIds = strumentiIds;
     }
 
-    // Getter e Setter
     public Long getId() {
         return id;
     }

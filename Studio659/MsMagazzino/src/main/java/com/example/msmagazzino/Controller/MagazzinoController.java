@@ -10,8 +10,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/strumento")
 @CrossOrigin()
-
-
 public class MagazzinoController {
 
     private final MagazzinoRepository magazzinoRepository;
