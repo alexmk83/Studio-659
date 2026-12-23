@@ -1,4 +1,4 @@
-package unito.taass.studio659;
+package unito.taass.studio659.events;
 
 import java.util.List;
 

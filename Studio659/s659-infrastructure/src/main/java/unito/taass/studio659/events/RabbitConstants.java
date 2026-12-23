@@ -1,4 +1,4 @@
-package unito.taass.studio659;
+package unito.taass.studio659.events;
 
 public final class RabbitConstants {
     public static final String EXCHANGE = "studio659.events";
