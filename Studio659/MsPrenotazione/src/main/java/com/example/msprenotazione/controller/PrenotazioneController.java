@@ -9,6 +9,7 @@ import com.example.msprenotazione.config.RabbitConfigPrenotazione;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.web.client.RestClient;
 
+import java.security.SecureRandom;
 import java.util.List;
 
 @RestController
@@ -19,6 +20,7 @@ public class PrenotazioneController {
     private final PrenotazioneRepository prenotazioneRepository;
     private final RabbitTemplate rabbitTemplate;
     private final RestClient restClient = RestClient.create();
+    private final SecureRandom random = new SecureRandom();
 
     public PrenotazioneController(PrenotazioneRepository prenotazioneRepository, RabbitTemplate rabbitTemplate) {
         this.prenotazioneRepository = prenotazioneRepository;
@@ -54,16 +56,18 @@ public class PrenotazioneController {
     // Crea una nuova prenotazione: POST http://localhost:8084/prenotazioni
     @PostMapping
     public ResponseEntity<Prenotazione> creaPrenotazione(@RequestBody Prenotazione nuovaPrenotazione) {
+        // Genera un codice numerico univoco da 000000 a 999999
+        String codice = String.format("%06d", random.nextInt(1_000_000));
+        nuovaPrenotazione.setCodiceAccesso(codice);
+
         Prenotazione salvata = prenotazioneRepository.save(nuovaPrenotazione);
 
-        // Pubblica l'evento su RabbitMQ solo le c'è una lista di strumenti
-        if (salvata.getStrumentiIds() != null && !salvata.getStrumentiIds().isEmpty()) {
+        // Pubblica l'evento su RabbitMQ
             rabbitTemplate.convertAndSend(
                     RabbitConfigPrenotazione.EXCHANGE,
                     RabbitConfigPrenotazione.ROUTING_KEY_PRENOTAZIONE_CONFERMATA,
                     salvata
             );
-        }
         return ResponseEntity.status(HttpStatus.CREATED).body(salvata);
     }
 

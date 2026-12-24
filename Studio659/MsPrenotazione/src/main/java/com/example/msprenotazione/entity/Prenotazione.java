@@ -32,6 +32,9 @@ public class Prenotazione {
     @Column(nullable = false, length = 30)
     private String stato = "CONFERMATA"; // es. "IN_ATTESA", "CONFERMATA", "ANNULLATA"
 
+    @Column(length = 6)
+    private String codiceAccesso;
+
     @Column(length = 500)
     private String note; // es. richieste particolari o strumenti aggiuntivi
 
@@ -129,4 +132,8 @@ public class Prenotazione {
     public void setNote(String note) {
         this.note = note;
     }
+
+    public String getCodiceAccesso() { return codiceAccesso; }
+
+    public void setCodiceAccesso(String codiceAccesso) { this.codiceAccesso = codiceAccesso; }
 }

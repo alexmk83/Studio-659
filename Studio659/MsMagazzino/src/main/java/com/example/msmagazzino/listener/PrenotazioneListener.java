@@ -2,6 +2,7 @@ package com.example.msmagazzino.listener;
 import com.example.msmagazzino.config.RabbitConfigMagazzino;
 import com.example.msmagazzino.entity.OrdinePreparazione;
 import com.example.msmagazzino.repository.OrdinePreparazioneRepository;
+import jakarta.validation.constraints.Null;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -21,18 +22,22 @@ public class PrenotazioneListener {
     // che servono, così evitiamo i cast (forse la prof aveva fatto una roba del genere)
     @RabbitListener(queues = RabbitConfigMagazzino.QUEUE_PRENOTAZIONE_CONFERMATA)
     public void onPrenotazioneConfermata(Map<String, Object> evento) {
-        Long prenotazioneId = ((Number) evento.get("id")).longValue();
-        Long salaId = ((Number) evento.get("salaId")).longValue();
-
         // Recupera la lista di strumentiIds dal JSON ricevuto
         List<Number> rawIds = (List<Number>) evento.get("strumentiIds");
-        List<Long> strumentiIds = rawIds.stream()
-                .map(Number::longValue)
-                .toList();
 
-        OrdinePreparazione ordine = new OrdinePreparazione(prenotazioneId, salaId, strumentiIds);
-        ordineRepository.save(ordine);
+        // salva la richiesta solo se è prensente una lista di strumenti
+        if(rawIds != null && !rawIds.isEmpty()) {
+            Long prenotazioneId = ((Number) evento.get("id")).longValue();
+            Long salaId = ((Number) evento.get("salaId")).longValue();
 
-        System.out.println("Ordine di preparazione salvato! ID: " + ordine.getId() + " | Stato: " + ordine.getStato());
+            List<Long> strumentiIds = rawIds.stream()
+                    .map(Number::longValue)
+                    .toList();
+
+            OrdinePreparazione ordine = new OrdinePreparazione(prenotazioneId, salaId, strumentiIds);
+            ordineRepository.save(ordine);
+
+            System.out.println("Ordine di preparazione salvato! ID: " + ordine.getId() + " | Stato: " + ordine.getStato());
+        }
     }
 }
