@@ -16,7 +16,7 @@ public class OrdinePreparazione {
     private Long prenotazioneId;
 
     @Column(nullable = false)
-    private Long salaId;
+    private Long salaId; // forse da togliere
 
     @ElementCollection
     @CollectionTable(
