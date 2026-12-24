@@ -9,7 +9,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class RabbitConfigMagazzino {
 
+    public static final String EXCHANGE = "studio659.exchange";
     public static final String QUEUE_PRENOTAZIONE_CONFERMATA = "prenotazioni.confermate.queue";
+    public static final String ROUTING_KEY_KIT_PRONTO = "kit.pronto";
 
     @Bean
     public Queue prenotazioneConfermataQueue() {

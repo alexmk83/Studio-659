@@ -38,6 +38,9 @@ public class Prenotazione {
     @Column(length = 500)
     private String note; // es. richieste particolari o strumenti aggiuntivi
 
+    @Column(length = 200)
+    private String indirizzoDestinazione;
+
     // Costruttore vuoto obbligatorio per JPA
     public Prenotazione() {
     }
@@ -136,4 +139,12 @@ public class Prenotazione {
     public String getCodiceAccesso() { return codiceAccesso; }
 
     public void setCodiceAccesso(String codiceAccesso) { this.codiceAccesso = codiceAccesso; }
+
+    public String getIndirizzoDestinazione() {
+        return indirizzoDestinazione;
+    }
+
+    public void setIndirizzoDestinazione(String indirizzoDestinazione) {
+        this.indirizzoDestinazione = indirizzoDestinazione;
+    }
 }

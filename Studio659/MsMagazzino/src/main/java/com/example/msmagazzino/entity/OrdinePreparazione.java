@@ -29,13 +29,17 @@ public class OrdinePreparazione {
     @Column(nullable = false, length = 30)
     private String stato = "DA_PREPARARE"; // "DA_PREPARARE", "IN_PREPARAZIONE", "PRONTA"
 
+    @Column(length = 200)
+    private String indirizzoDestinazione;
+
     public OrdinePreparazione() {
     }
 
-    public OrdinePreparazione(Long prenotazioneId, Long salaId, List<Long> strumentiIds) {
+    public OrdinePreparazione(Long prenotazioneId, Long salaId, List<Long> strumentiIds, String indirizzoDestinazione) {
         this.prenotazioneId = prenotazioneId;
         this.salaId = salaId;
         this.strumentiIds = strumentiIds;
+        this.indirizzoDestinazione = indirizzoDestinazione;
         this.stato = "DA_PREPARARE";
     }
 
@@ -54,4 +58,7 @@ public class OrdinePreparazione {
 
     public String getStato() { return stato; }
     public void setStato(String stato) { this.stato = stato; }
+
+    public String getIndirizzoDestinazione() { return indirizzoDestinazione; }
+    public void setIndirizzoDestinazione(String indirizzoDestinazione) { this.indirizzoDestinazione = indirizzoDestinazione; }
 }
