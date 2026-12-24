@@ -26,7 +26,7 @@ public class PrenotazioneListener {
         LocalDateTime inizio = LocalDateTime.parse(evento.get("dataOraInizio").toString());
         LocalDateTime fine = LocalDateTime.parse(evento.get("dataOraFine").toString());
 
-        AccessoSala accesso = new AccessoSala(salaId, prenotazioneId, codiceAccesso, inizio, fine);
+        AccessoSala accesso = new AccessoSala(prenotazioneId, salaId, codiceAccesso, inizio, fine);
         accessoSalaRepository.save(accesso);
 
         System.out.println("Sala " + salaId + " segnata come OCCUPATA | Codice accesso: " + codiceAccesso);

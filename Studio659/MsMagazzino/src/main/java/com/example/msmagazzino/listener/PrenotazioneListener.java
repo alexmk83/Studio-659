@@ -2,7 +2,6 @@ package com.example.msmagazzino.listener;
 import com.example.msmagazzino.config.RabbitConfigMagazzino;
 import com.example.msmagazzino.entity.OrdinePreparazione;
 import com.example.msmagazzino.repository.OrdinePreparazioneRepository;
-import jakarta.validation.constraints.Null;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 import java.util.List;
@@ -33,8 +32,9 @@ public class PrenotazioneListener {
             List<Long> strumentiIds = rawIds.stream()
                     .map(Number::longValue)
                     .toList();
+            String indirizzoDestinazione = (String) evento.get("indirizzoDestinazione");
 
-            OrdinePreparazione ordine = new OrdinePreparazione(prenotazioneId, salaId, strumentiIds);
+            OrdinePreparazione ordine = new OrdinePreparazione(prenotazioneId, salaId, strumentiIds, indirizzoDestinazione);
             ordineRepository.save(ordine);
 
             System.out.println("Ordine di preparazione salvato! ID: " + ordine.getId() + " | Stato: " + ordine.getStato());
